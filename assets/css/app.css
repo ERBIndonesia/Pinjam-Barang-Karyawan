@@ -1,0 +1,225 @@
+:root{
+      --bg:#0b0f14;
+      --card: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.12);
+      --text:#e9eef6;
+      --muted: rgba(233,238,246,.70);
+      --radius: 16px;
+      --shadow: 0 18px 55px rgba(0,0,0,.35);
+      --gold: rgba(255,215,0,.30);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(900px 500px at 15% 10%, rgba(255,215,0,.18), transparent 60%),
+        radial-gradient(700px 450px at 90% 30%, rgba(0,170,255,.14), transparent 55%),
+        linear-gradient(180deg, #070a0f 0%, #0b0f14 100%);
+      min-height:100vh;
+    }
+
+    .topbar{
+      position:sticky; top:0;
+      background: rgba(10,14,20,.72);
+      backdrop-filter: blur(10px);
+      border-bottom:1px solid var(--stroke);
+      z-index: 10;
+    }
+    .topbar-inner{
+      max-width:1100px;
+      margin:0 auto;
+      padding:14px 16px;
+      display:flex;
+      gap:14px;
+      align-items:center;
+      justify-content:space-between;
+    }
+    .brand{display:flex; flex-direction:column; line-height:1.1;}
+    .brand b{font-size:14px; letter-spacing:.2px}
+    .brand span{font-size:12px; color:var(--muted)}
+    nav{display:flex; flex-wrap:wrap; gap:10px; justify-content:flex-end;}
+    nav a{
+      color:var(--text);
+      text-decoration:none;
+      font-size:13px;
+      padding:8px 10px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      background: rgba(255,255,255,.04);
+    }
+    nav a:hover{ background: rgba(255,255,255,.08); }
+
+    .wrap{max-width:1100px; margin:0 auto; padding:18px 16px 36px;}
+
+    .hello{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin:10px 0 16px;
+    }
+    .hello h1{margin:0; font-size:20px; letter-spacing:.2px;}
+    .hello .small{color:var(--muted); font-size:13px;}
+
+    .filterbar{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+      margin:12px 0 12px;
+    }
+    .filterbar select{
+      padding:10px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(0,0,0,.22);
+      color:#e9eef6;
+    }
+    .filterbar button{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.12);
+      background:rgba(255,255,255,.06);
+      color:#e9eef6;
+      font-weight:800;
+      cursor:pointer;
+    }
+    .pdfbtn{
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(255,215,0,.25);
+      background:linear-gradient(180deg, rgba(255,215,0,.22), rgba(255,215,0,.10));
+      color:#e9eef6;
+      font-weight:900;
+      text-decoration:none;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:12px;
+    }
+    @media (max-width: 860px){
+      .grid{ grid-template-columns:1fr; }
+    }
+
+    .card{
+      background: linear-gradient(180deg, var(--card) 0%, rgba(255,255,255,.03) 100%);
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .card .inner{
+      padding:14px 14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .card .title{font-size:13px; color:var(--muted); margin-bottom:6px;}
+    .card .value{font-size:22px; font-weight:800; letter-spacing:.2px;}
+    .card .btn{
+      text-decoration:none;
+      color:var(--text);
+      border:1px solid var(--stroke);
+      padding:10px 12px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.05);
+      font-weight:700;
+      font-size:13px;
+      white-space:nowrap;
+    }
+    .card .btn:hover{ background: rgba(255,255,255,.08); }
+
+    .section{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width: 860px){
+      .section{ grid-template-columns:1fr; }
+    }
+
+    .section h3{
+      margin:0;
+      padding:12px 14px 0;
+      font-size:14px;
+      letter-spacing:.2px;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      margin-top:10px;
+      font-size:13px;
+    }
+    th, td{
+      padding:10px 10px;
+      border-top:1px solid rgba(255,255,255,.10);
+      text-align:left;
+      vertical-align:middle;
+    }
+    th{ color: var(--muted); font-weight:700; }
+    .empty{ padding:14px; color:var(--muted); font-size:13px; }
+
+    .rowbtn{
+      display:inline-flex;
+      padding:6px 10px;
+      border:1px solid rgba(255,215,0,.30);
+      border-radius:10px;
+      text-decoration:none;
+      color:#e9eef6;
+      font-weight:800;
+      font-size:12px;
+      white-space:nowrap;
+    }
+    .rowbtn:hover{ background: rgba(255,215,0,.10); }
+
+    /* ====== PAGINATION UI ====== */
+    .pager{
+      display:flex; gap:12px; align-items:center; justify-content:space-between;
+      padding:12px 14px; margin:10px 14px 14px;
+      border-top:1px solid rgba(255,255,255,.10);
+    }
+    .pager-left{ display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+    .pbtn{
+      padding:8px 12px; border-radius:10px; text-decoration:none;
+      border:1px solid rgba(255,255,255,.14);
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      font-size:13px;
+      font-weight:800;
+    }
+    .pbtn.disabled{ opacity:.4; pointer-events:none; }
+    .pinfo{ color: var(--muted); font-size:13px; }
+    .pager-right{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+    .pinput{
+      width:90px; padding:8px 10px; border-radius:10px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+    }
+    .pgo{
+      padding:8px 12px; border-radius:10px; cursor:pointer;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      font-weight:900;
+    }
+    /* biar tabel bisa di-scroll kesamping di HP */
+    .tablewrap{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    }
+
+    /* paksa tabel punya lebar minimum, jadi muncul horizontal scroll */
+    .tablewrap table{
+    min-width: 90px; /* bisa 1100 kalau kolomnya banyak */
+    }
+        a { color: var(--text); }
+    a:visited { color: var(--text); }
